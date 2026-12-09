@@ -152,10 +152,28 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+def ask_id():
+    """Питає ID у вікні й зберігає його поруч з програмою."""
+    while True:
+        value = input("Встав Application ID з Discord Developer Portal і натисни Enter: ")
+        value = value.strip().strip('"\'')
+        if re.fullmatch(r"\d{15,25}", value):
+            try:
+                with open(ID_FILE, "w", encoding="utf-8") as f:
+                    f.write(value)
+            except OSError:
+                print("Не вдалося зберегти, ID доведеться вводити знову наступного разу.")
+            return value
+        print("Це не схоже на ID: потрібні лише цифри (17-19 штук). Спробуй ще раз.")
+
+
 def main():
+    global CLIENT_ID
     if not CLIENT_ID.isdigit():
-        input(f"Не знайшов Application ID у файлі:\n{ID_FILE}\nВін має містити лише цифри. Enter...")
-        return
+        try:
+            CLIENT_ID = ask_id()
+        except EOFError:
+            return
     server = HTTPServer(("127.0.0.1", PORT), Handler)
     server.timeout = 1
     print("Працює. Не закривай це вікно.")
