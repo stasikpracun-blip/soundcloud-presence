@@ -14,9 +14,9 @@ jobs:
       - name: Збираємо папку
         shell: bash
         run: |
-          mkdir release
+          mkdir -p release/extension
           cp dist/soundcloud-presence.exe release/
-          cp -r extension release/extension
+          cp background.js content.js manifest.json release/extension/
           echo "ВСТАВ_СЮДИ_APPLICATION_ID" > release/client_id.txt
       - uses: actions/upload-artifact@v4
         with:
