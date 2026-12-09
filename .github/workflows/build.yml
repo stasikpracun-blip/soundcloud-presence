@@ -1,0 +1,24 @@
+name: build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name soundcloud-presence server.py
+      - name: Збираємо папку
+        shell: bash
+        run: |
+          mkdir release
+          cp dist/soundcloud-presence.exe release/
+          cp -r extension release/extension
+          echo "ВСТАВ_СЮДИ_APPLICATION_ID" > release/client_id.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soundcloud-presence
+          path: release
